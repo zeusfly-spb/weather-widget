@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather Widget Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        padding: 24px;
+        background: #f4f4f7;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 420px;
+      }
+      pre {
+        background: #1e1f22;
+        color: #e9f0ff;
+        padding: 12px;
+        border-radius: 6px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Weather Widget Demo</h1>
+      <weather-widget
+        id="widget"
+        theme="light"
+        cities='["Kyiv","Warsaw"]'
+        refresh-interval="600"
+      >
+        <template #hint>
+          <small>Пример встраиваемого подсказочного текста (slot="hint").</small>
+        </template>
+        <a href="https://openweathermap.org" target="_blank" rel="noreferrer">OpenWeather</a>
+      </weather-widget>
+    </div>
+
+    <script>
+      window.__OPENWEATHER_API_KEY__ = '8e0f074a40c90bd7033e2b400ef8dd62';
+    </script>
+    <script src="/weather-widget-project/dist/weather-widget.bundle.js" defer></script>
+  </body>
+</html>
+
